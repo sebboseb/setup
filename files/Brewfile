@@ -1,0 +1,61 @@
+# Brewfile — declarative list of everything to install.
+# Run with:  brew bundle --file=./Brewfile
+# Re-running only installs what's missing.
+
+# ---------------------------------------------------------------------------
+# Taps
+# ---------------------------------------------------------------------------
+tap "oven-sh/bun"   # bun (remove if you install bun via mise instead)
+
+# ---------------------------------------------------------------------------
+# CLI tools (formulae)
+# ---------------------------------------------------------------------------
+brew "git"
+brew "gh"           # GitHub CLI — `gh auth login`, PR/issue management
+brew "mise"         # runtime version manager (node, python, etc.)
+brew "starship"     # cross-shell prompt
+brew "fzf"          # fuzzy finder
+brew "ripgrep"      # rg — fast grep
+brew "fd"           # fast find
+brew "bat"          # cat with syntax highlighting
+brew "eza"          # modern ls
+brew "zoxide"       # smarter cd
+brew "jq"           # JSON wrangling
+brew "wget"
+brew "mas"          # Mac App Store CLI (needed for the `mas` lines below)
+brew "bun"          # JS runtime / package manager
+
+# Optional extras — uncomment what you want
+# brew "lazygit"      # git TUI
+# brew "httpie"       # nicer curl
+# brew "tldr"         # short man pages
+# brew "watchman"     # file watching (some RN/build tooling wants it)
+
+# ---------------------------------------------------------------------------
+# GUI apps (casks)
+# ---------------------------------------------------------------------------
+cask "visual-studio-code"
+cask "tableplus"              # database GUI
+cask "microsoft-teams"
+cask "figma"
+cask "spotify"
+
+# Fonts (Nerd Fonts ship glyphs that starship/eza icons need)
+cask "font-jetbrains-mono-nerd-font"
+
+# Not in your list — uncomment if you want them:
+# cask "ghostty"             # a terminal (you didn't name one — see chat)
+# cask "raycast"             # launcher + clipboard history + window mgmt
+# cask "orbstack"            # Docker/Linux VMs, lighter than Docker Desktop
+# cask "google-chrome"
+# cask "cursor"
+# cask "zed"
+
+# ---------------------------------------------------------------------------
+# Mac App Store apps (mas)
+# These need you to be signed in to the App Store first. A failed `mas`
+# install would abort `brew bundle`, so Xcode is installed by setup.sh
+# instead (it also configures the iOS simulator afterward).
+# Find other IDs with: mas search "App Name"
+# ---------------------------------------------------------------------------
+# mas "Things 3", id: 904280696
